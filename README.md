@@ -23,41 +23,43 @@ npm install media-type
 ## Usage examples
 
 ```javascript
-import { MediaType } from "media-type"
+import { MediaType } from "media-type";
 
 try {
   const media = new MediaType("text/plain");
 
-  console.log(media.type);           // "text"
-  console.log(media.subtype);        // "plain"
-  console.log(media.subtypeFacets);  // ["plain"]
-  console.log(media.essence);        // "text/plain"
-  console.log(media.hasSuffix());    // false
+  console.log(media.type); // "text"
+  console.log(media.subtype); // "plain"
+  console.log(media.subtypeFacets); // ["plain"]
+  console.log(media.essence); // "text/plain"
+  console.log(media.hasSuffix()); // false
 } catch (err) {
   // TypeError
 }
 ```
 
 ```javascript
-import { MediaType } from "media-type"
+import { MediaType } from "media-type";
 
-const media = MediaType.parse("application/vnd.Company.App.Entity-v2+xml; charset=utf-8; BOM=true");
+const media = MediaType.parse(
+  "application/vnd.Company.App.Entity-v2+xml; charset=utf-8; BOM=true",
+);
 
 if (media) {
-  console.log(media.type);             // "application"
-  console.log(media.subtype);          // "vnd.company.app.entity-v2"
-  console.log(media.subtypeFacets);    // ["vnd", "company", "app", "entity-v2"]
-  console.log(media.essence);          // "application/vnd.company.app.entity-v2+xml"
-  console.log(media.suffix);           // "xml"
-  console.log(media.parameters);       // Map({ charset: "utf-8", bom: "true" })
-  console.log(media.hasSuffix());      // true
-  console.log(media.isVendor());       // true
-  console.log(media.isPersonal());     // false
+  console.log(media.type); // "application"
+  console.log(media.subtype); // "vnd.company.app.entity-v2"
+  console.log(media.subtypeFacets); // ["vnd", "company", "app", "entity-v2"]
+  console.log(media.essence); // "application/vnd.company.app.entity-v2+xml"
+  console.log(media.suffix); // "xml"
+  console.log(media.parameters); // Map({ charset: "utf-8", bom: "true" })
+  console.log(media.hasSuffix()); // true
+  console.log(media.isVendor()); // true
+  console.log(media.isPersonal()); // false
   console.log(media.isExperimental()); // false
-  console.log(media.isHTML());         // false
-  console.log(media.isJavaScript());   // false
-  console.log(media.isXML());          // true
-  console.log(media.toString());       // "application/vnd.company.app.entity-v2+xml;charset=utf-8;bom=true;"
+  console.log(media.isHTML()); // false
+  console.log(media.isJavaScript()); // false
+  console.log(media.isXML()); // true
+  console.log(media.toString()); // "application/vnd.company.app.entity-v2+xml;charset=utf-8;bom=true;"
 }
 ```
 
